@@ -1,0 +1,34 @@
+  AAA   16.56:1  text                     on bg                   
+  AAA   15.16:1  text                     on surface              
+  AAA   16.12:1  text                     on surface-raised       
+  AA     6.39:1  text-muted               on bg                   
+  AA     5.85:1  text-muted               on surface              
+  AA     6.22:1  text-muted               on surface-raised       
+  AA     5.52:1  on-accent                on accent               
+  AA     5.52:1  accent                   on bg                   
+  AA     5.05:1  accent                   on surface              
+  AA     6.54:1  danger                   on bg                   
+  AA     5.98:1  danger                   on surface              
+  AA     6.27:1  success                  on bg                   
+  AA     5.93:1  warning                  on bg                   
+  PASS   3.28:1  border-input             on bg                   ui
+  PASS   3.00:1  border-input             on surface              ui
+
+  15 pairs, 0 failing AA
+  AAA   15.83:1  text                     on bg                   
+  AAA   13.60:1  text                     on surface              
+  AAA   12.04:1  text                     on surface-raised       
+  AAA    9.37:1  text-muted               on bg                   
+  AAA    8.05:1  text-muted               on surface              
+  AAA    7.13:1  text-muted               on surface-raised       
+  AAA    8.22:1  on-accent                on accent               
+  AAA    8.09:1  accent                   on bg                   
+  AA     6.95:1  accent                   on surface              
+  AAA    8.65:1  danger                   on bg                   
+  AAA    7.43:1  danger                   on surface              
+  AAA   10.26:1  success                  on bg                   
+  AAA   10.70:1  warning                  on bg                   
+  PASS   6.92:1  border-input             on bg                   ui
+  PASS   5.94:1  border-input             on surface              ui
+
+  15 pairs, 0 failing AA

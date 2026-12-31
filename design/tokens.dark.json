@@ -1,0 +1,24 @@
+{
+  "_about": "Dark theme values for the same roles in tokens.json. Check with: python3 contrast.py replica/design/tokens.dark.json",
+  "color": {
+    "bg": "#171a1f",
+    "surface": "#23272e",
+    "surface-raised": "#2b3038",
+    "border": "#3c424c",
+    "border-input": "#9aa4b2",
+    "text": "#f2f4f7",
+    "text-muted": "#b5bfcb",
+    "accent": "#8ab0ff",
+    "on-accent": "#111827",
+    "danger": "#f2a29b",
+    "success": "#8fd6a8",
+    "warning": "#f2c46b"
+  },
+  "pairs": [
+    ["text", "bg"], ["text", "surface"], ["text", "surface-raised"],
+    ["text-muted", "bg"], ["text-muted", "surface"], ["text-muted", "surface-raised"],
+    ["on-accent", "accent"], ["accent", "bg"], ["accent", "surface"],
+    ["danger", "bg"], ["danger", "surface"], ["success", "bg"], ["warning", "bg"],
+    ["border-input", "bg", "ui"], ["border-input", "surface", "ui"]
+  ]
+}

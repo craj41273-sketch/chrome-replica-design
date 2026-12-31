@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system primitives</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: var(--text-sm)/var(--leading-sm) var(--font-sans); color: var(--text); background: var(--bg); }
+  main { max-width: var(--layout-max-content); margin: 0 auto; padding: var(--space-8) var(--space-6); }
+  h1 { font: var(--text-xl)/var(--leading-xl) var(--font-sans); margin: 0 0 var(--space-2); }
+  h2 { font: var(--text-lg)/var(--leading-lg) var(--font-sans); margin: var(--space-8) 0 var(--space-3); }
+  p.lede { color: var(--text-muted); margin: 0; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4); }
+  .tabs { display: flex; gap: var(--space-1); height: var(--layout-tab-strip-height); background: var(--surface); padding: var(--space-1); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .tab { display: flex; align-items: center; gap: var(--space-2); min-width: var(--size-tab-min); max-width: var(--size-tab-max); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: transparent; color: var(--text-muted); font: var(--text-xs)/var(--leading-xs) var(--font-sans); cursor: pointer; }
+  .tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tab[aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: var(--shadow-card); }
+  .icon-btn, .btn, .tile, .menu-row { font: inherit; cursor: pointer; transition: background var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+  .icon-btn { width: var(--size-btn-md); height: var(--size-btn-md); display: inline-grid; place-items: center; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); }
+  .icon-btn:hover, .icon-btn[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+  .btn { min-height: var(--size-btn-md); padding: 0 var(--space-4); border-radius: var(--radius-pill); border: 1px solid transparent; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn.ghost { background: transparent; color: var(--text); }
+  .btn.danger { background: transparent; color: var(--danger); border-color: var(--border); }
+  .btn:disabled, .icon-btn:disabled { opacity: .38; cursor: not-allowed; }
+  .omnibox { display: flex; align-items: center; height: var(--layout-omnibox-height); background: var(--surface); border: 1px solid var(--border-input); border-radius: var(--radius-pill); padding: 0 var(--space-3); gap: var(--space-2); }
+  .omnibox:focus-within { background: var(--surface-raised); }
+  .omnibox input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; outline: none; }
+  .omnibox.grow { flex: 1; }
+  .omnibox.error { border-color: var(--danger); }
+  .menu { width: var(--size-menu-width); padding: var(--space-2); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); }
+  .menu-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--size-menu-row-min); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text); text-align: left; }
+  .menu-row:hover { background: var(--surface); }
+  .menu-row.destructive { color: var(--danger); }
+  .menu-row kbd { margin-left: auto; color: var(--text-muted); font: var(--text-xs) var(--font-mono); }
+  .tile { width: var(--size-tile); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); color: var(--text-muted); font-size: var(--text-xs); text-align: center; }
+  .tile:hover { box-shadow: var(--shadow-card); background: var(--surface-raised); }
+  .card { padding: var(--space-4); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+  .card h3 { margin: 0 0 var(--space-1); font: var(--text-base)/var(--leading-base) var(--font-sans); }
+  .muted { color: var(--text-muted); }
+  .dialog { width: min(var(--size-dialog-width), calc(100vw - var(--space-8))); padding: var(--space-6); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-pop); }
+  .switch { width: var(--size-switch-track-w); height: var(--size-switch-track-h); border: 0; border-radius: var(--radius-pill); background: var(--border-input); padding: var(--space-1); transition: background var(--motion-base) var(--motion-ease); }
+  .switch::after { content: ""; display: block; width: var(--size-switch-thumb); height: var(--size-switch-thumb); border-radius: var(--radius-pill); background: var(--surface-raised); transition: transform var(--motion-base) var(--motion-ease); }
+  .switch[aria-checked="true"] { background: var(--accent); }
+  .switch[aria-checked="true"]::after { transform: translateX(var(--size-switch-travel)); }
+  :is(button, input, a):focus-visible, .omnibox:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--size-grid-min), 1fr)); gap: var(--space-4); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Design system primitives</h1>
+  <p class="lede">Isolated check page. All colour, type, spacing, radius and motion come from tokens.css.</p>
+
+  <h2>Tab strip</h2>
+  <div class="tabs" role="tablist" aria-label="Open tabs">
+    <button class="tab" role="tab" aria-selected="true"><span>Reader: a very long article title that truncates</span></button>
+    <button class="tab" role="tab" aria-selected="false"><span>Design tokens</span></button>
+    <button class="icon-btn" type="button" aria-label="New tab">+</button>
+  </div>
+
+  <h2>Omnibox and icon buttons</h2>
+  <div class="row">
+    <div class="omnibox grow">
+      <button class="icon-btn" type="button" aria-label="Site controls">i</button>
+      <input type="text" aria-label="Address and search bar" value="https://example.org/docs/design">
+      <button class="icon-btn" type="button" aria-label="Bookmark this page">*</button>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Extensions" aria-pressed="true">E</button>
+    <button class="icon-btn" type="button" aria-label="Profile">A</button>
+    <button class="icon-btn" type="button" aria-label="Menu" disabled>...</button>
+  </div>
+  <div class="omnibox error">
+    <input type="text" aria-label="Address and search bar" value="not a valid address">
+  </div>
+
+  <h2>Buttons</h2>
+  <div class="row">
+    <button class="btn primary">Continue</button>
+    <button class="btn secondary">Cancel</button>
+    <button class="btn ghost">Details</button>
+    <button class="btn danger">Remove site data</button>
+    <button class="btn primary" disabled>Disabled</button>
+  </div>
+
+  <h2>Menu, tiles and cards</h2>
+  <div class="grid">
+    <div class="menu" role="menu" aria-label="Browser menu">
+      <button class="menu-row" role="menuitem">New tab <kbd>Ctrl+T</kbd></button>
+      <button class="menu-row" role="menuitem">History <kbd>Ctrl+H</kbd></button>
+      <button class="menu-row destructive" role="menuitem">Clear browsing data</button>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <button class="tile">Shortcut A</button>
+        <button class="tile">Shortcut with a long label</button>
+        <button class="tile">+ Add</button>
+      </div>
+      <div class="card">
+        <h3>Saved settings</h3>
+        <p class="muted">Empty state copy written fresh for this build.</p>
+        <div class="row"><button class="switch" role="switch" aria-checked="true" aria-label="Enable suggestions"></button><span class="muted">Suggestions on</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Dialog</h2>
+  <div class="dialog" role="dialog" aria-label="Site permissions">
+    <h3 style="margin:0 0 var(--space-2)">Site permissions</h3>
+    <p class="muted" style="margin:0 0 var(--space-4)">Choose what this site may access. You can change this later.</p>
+    <div class="row">
+      <button class="btn secondary">Block</button>
+      <button class="btn primary">Allow</button>
+    </div>
+  </div>
+</main>
+</body>
+</html>
